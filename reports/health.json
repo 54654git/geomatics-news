@@ -6,10 +6,10 @@
     "start": "2026-11-23T00:00:00+08:00",
     "end": "2026-11-30T00:00:00+08:00"
   },
-  "checked_at": "2026-11-30T01:10:41.685274+00:00",
-  "generated_at": "2026-11-30T09:12:21+08:00",
-  "complete": false,
-  "core_complete": false,
+  "checked_at": "2026-11-30T01:19:25.039191+00:00",
+  "generated_at": "2026-11-30T09:19:25+08:00",
+  "complete": true,
+  "core_complete": true,
   "supplement_degraded": false,
   "selected": 13,
   "sources": [
@@ -132,8 +132,8 @@
       "optional": false,
       "metrics": {
         "raw_links": 30,
-        "outside_window": 1,
-        "topic_rejected": 29
+        "topic_rejected": 29,
+        "outside_window": 1
       },
       "selected": 0
     },
@@ -141,17 +141,17 @@
       "id": "nmdis_news",
       "name": "国家海洋信息中心（直接采集）",
       "status": "正常",
-      "candidates": 4,
-      "recent": 4,
+      "candidates": 3,
+      "recent": 3,
       "detail": "",
       "optional": false,
       "metrics": {
         "list_pages": 1,
         "raw_links": 51,
-        "topic_rejected": 39,
-        "detail_read": 10,
-        "in_window": 4,
-        "body_available": 4,
+        "topic_rejected": 41,
+        "detail_read": 9,
+        "in_window": 3,
+        "body_available": 3,
         "outside_window": 6,
         "detail_budget_skipped": 0
       },
@@ -178,12 +178,15 @@
     {
       "id": "noaa_coast_survey",
       "name": "NOAA 海岸测量办公室（官方 RSS）",
-      "status": "失败",
+      "status": "正常",
       "candidates": 0,
       "recent": 0,
-      "detail": "HTTPSConnectionPool(host='nauticalcharts.noaa.gov', port=443): Max retries exceeded with url: /updates/feed/ (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))",
+      "detail": "",
       "optional": false,
-      "metrics": {},
+      "metrics": {
+        "raw_links": 10,
+        "outside_window": 10
+      },
       "selected": 0
     },
     {
@@ -219,16 +222,16 @@
       "id": "hydro_international",
       "name": "Hydro International（国际海道测量行业媒体 RSS）",
       "status": "正常",
-      "candidates": 4,
-      "recent": 4,
+      "candidates": 2,
+      "recent": 2,
       "detail": "",
       "optional": false,
       "metrics": {
         "raw_links": 100,
-        "in_window": 4,
-        "body_available": 4,
-        "topic_rejected": 25,
-        "outside_window": 71
+        "topic_rejected": 31,
+        "in_window": 2,
+        "body_available": 2,
+        "outside_window": 67
       },
       "selected": 2
     },
@@ -236,16 +239,16 @@
       "id": "gim_international",
       "name": "GIM International（国际测绘行业媒体 RSS）",
       "status": "正常",
-      "candidates": 2,
-      "recent": 2,
+      "candidates": 1,
+      "recent": 1,
       "detail": "",
       "optional": false,
       "metrics": {
         "raw_links": 100,
-        "in_window": 2,
-        "body_available": 2,
-        "topic_rejected": 28,
-        "outside_window": 70
+        "topic_rejected": 34,
+        "in_window": 1,
+        "body_available": 1,
+        "outside_window": 65
       },
       "selected": 1
     },
@@ -438,15 +441,14 @@
       "id": "google_news_en_marine",
       "name": "谷歌新闻·英文海洋测绘检索（聚合，广度补充）",
       "status": "正常",
-      "candidates": 2,
-      "recent": 2,
+      "candidates": 1,
+      "recent": 1,
       "detail": "；1 条聚合原文未解析，仅作待核实线索",
       "optional": true,
       "metrics": {
         "raw_links": 10,
-        "topic_rejected": 8,
-        "in_window": 2,
-        "body_available": 1,
+        "topic_rejected": 9,
+        "in_window": 1,
         "original_unresolved": 1
       },
       "selected": 0
@@ -537,10 +539,10 @@
       "selected": 0
     }
   ],
-  "config_hash": "a1ae1bb58687a4e32d70ebc5680ceb4092160743031cec74f54cb0798d8d6019",
+  "config_hash": "0edf0b7e1283eee209503f5f3152220344d7ed0358d56f328ce13ea48c1de824",
   "content_version": "ca81a954dae08dbe723887c058d31e2f17e395ec9e264701f873dd0e7ba8ef98",
   "rule_version": "marine-student-v2",
-  "attempts": 1,
+  "attempts": 2,
   "quality": {
     "marine": 11,
     "research_or_data": 3,
