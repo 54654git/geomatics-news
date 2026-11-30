@@ -1,24 +1,24 @@
 {
-  "report_date": "2026-11-23",
-  "period_id": "2026-11-23",
+  "report_date": "2026-11-30",
+  "period_id": "2026-11-30",
   "period": {
-    "id": "2026-11-23",
-    "start": "2026-11-16T00:00:00+08:00",
-    "end": "2026-11-23T00:00:00+08:00"
+    "id": "2026-11-30",
+    "start": "2026-11-23T00:00:00+08:00",
+    "end": "2026-11-30T00:00:00+08:00"
   },
-  "checked_at": "2026-11-23T11:25:29.926281+00:00",
-  "generated_at": "2026-11-23T19:25:30+08:00",
-  "complete": true,
-  "core_complete": true,
+  "checked_at": "2026-11-30T01:10:41.685274+00:00",
+  "generated_at": "2026-11-30T09:12:21+08:00",
+  "complete": false,
+  "core_complete": false,
   "supplement_degraded": false,
-  "selected": 4,
+  "selected": 13,
   "sources": [
     {
       "id": "cnr_tech",
       "name": "央广网·科技（直接采集）",
       "status": "正常",
-      "candidates": 2,
-      "recent": 2,
+      "candidates": 0,
+      "recent": 0,
       "detail": "",
       "optional": false,
       "metrics": {
@@ -26,27 +26,23 @@
         "raw_links": 10,
         "topic_rejected": 8,
         "detail_read": 2,
-        "in_window": 2,
-        "body_available": 1,
+        "outside_window": 2,
         "detail_budget_skipped": 0
       },
-      "selected": 1
+      "selected": 0
     },
     {
       "id": "xinhua_tech",
       "name": "新华网·科技（直接采集）",
       "status": "正常",
-      "candidates": 1,
-      "recent": 1,
+      "candidates": 0,
+      "recent": 0,
       "detail": "",
       "optional": false,
       "metrics": {
         "list_pages": 1,
-        "raw_links": 62,
-        "topic_rejected": 60,
-        "detail_read": 2,
-        "outside_window": 1,
-        "in_window": 1,
+        "raw_links": 58,
+        "topic_rejected": 58,
         "detail_budget_skipped": 0
       },
       "selected": 0
@@ -62,45 +58,50 @@
       "metrics": {
         "list_pages": 1,
         "raw_links": 28,
-        "topic_rejected": 14,
-        "detail_read": 14,
+        "topic_rejected": 15,
+        "detail_read": 13,
         "in_window": 1,
         "body_available": 1,
-        "outside_window": 13,
+        "outside_window": 12,
         "detail_budget_skipped": 0
       },
-      "selected": 0
+      "selected": 1
     },
     {
       "id": "mnr_ocean",
       "name": "自然资源部·海洋（直接采集）",
       "status": "正常",
-      "candidates": 0,
-      "recent": 0,
+      "candidates": 1,
+      "recent": 1,
       "detail": "",
       "optional": true,
       "metrics": {
         "list_pages": 1,
         "raw_links": 29,
-        "topic_rejected": 23,
-        "detail_read": 6,
-        "outside_window": 6,
+        "topic_rejected": 24,
+        "detail_read": 5,
+        "in_window": 1,
+        "body_available": 1,
+        "outside_window": 4,
         "detail_budget_skipped": 0
       },
-      "selected": 0
+      "selected": 1
     },
     {
       "id": "glut_news",
       "name": "桂林理工大学·桂工要闻（直接采集）",
       "status": "正常",
-      "candidates": 0,
-      "recent": 0,
+      "candidates": 1,
+      "recent": 1,
       "detail": "",
       "optional": false,
       "metrics": {
         "list_pages": 2,
         "raw_links": 20,
-        "topic_rejected": 20,
+        "topic_rejected": 19,
+        "detail_read": 1,
+        "in_window": 1,
+        "body_available": 1,
         "detail_budget_skipped": 0
       },
       "selected": 0
@@ -131,7 +132,8 @@
       "optional": false,
       "metrics": {
         "raw_links": 30,
-        "topic_rejected": 30
+        "outside_window": 1,
+        "topic_rejected": 29
       },
       "selected": 0
     },
@@ -139,21 +141,21 @@
       "id": "nmdis_news",
       "name": "国家海洋信息中心（直接采集）",
       "status": "正常",
-      "candidates": 1,
-      "recent": 1,
+      "candidates": 4,
+      "recent": 4,
       "detail": "",
       "optional": false,
       "metrics": {
         "list_pages": 1,
         "raw_links": 51,
         "topic_rejected": 39,
-        "detail_read": 11,
-        "in_window": 1,
-        "body_available": 1,
-        "outside_window": 10,
+        "detail_read": 10,
+        "in_window": 4,
+        "body_available": 4,
+        "outside_window": 6,
         "detail_budget_skipped": 0
       },
-      "selected": 0
+      "selected": 2
     },
     {
       "id": "fio_research",
@@ -176,15 +178,12 @@
     {
       "id": "noaa_coast_survey",
       "name": "NOAA 海岸测量办公室（官方 RSS）",
-      "status": "正常",
+      "status": "失败",
       "candidates": 0,
       "recent": 0,
-      "detail": "",
+      "detail": "HTTPSConnectionPool(host='nauticalcharts.noaa.gov', port=443): Max retries exceeded with url: /updates/feed/ (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))",
       "optional": false,
-      "metrics": {
-        "raw_links": 10,
-        "outside_window": 10
-      },
+      "metrics": {},
       "selected": 0
     },
     {
@@ -205,60 +204,65 @@
       "id": "seabed2030_news",
       "name": "Seabed 2030 全球海底测绘项目（官方 RSS）",
       "status": "正常",
-      "candidates": 0,
-      "recent": 0,
-      "detail": "",
-      "optional": false,
-      "metrics": {
-        "raw_links": 10,
-        "outside_window": 10
-      },
-      "selected": 0
-    },
-    {
-      "id": "hydro_international",
-      "name": "Hydro International（国际海道测量行业媒体 RSS）",
-      "status": "正常",
       "candidates": 1,
       "recent": 1,
       "detail": "",
       "optional": false,
       "metrics": {
-        "raw_links": 100,
-        "outside_window": 75,
+        "raw_links": 10,
         "in_window": 1,
-        "body_available": 1,
-        "topic_rejected": 24
+        "outside_window": 9
       },
       "selected": 1
+    },
+    {
+      "id": "hydro_international",
+      "name": "Hydro International（国际海道测量行业媒体 RSS）",
+      "status": "正常",
+      "candidates": 4,
+      "recent": 4,
+      "detail": "",
+      "optional": false,
+      "metrics": {
+        "raw_links": 100,
+        "in_window": 4,
+        "body_available": 4,
+        "topic_rejected": 25,
+        "outside_window": 71
+      },
+      "selected": 2
     },
     {
       "id": "gim_international",
       "name": "GIM International（国际测绘行业媒体 RSS）",
       "status": "正常",
-      "candidates": 0,
-      "recent": 0,
+      "candidates": 2,
+      "recent": 2,
       "detail": "",
       "optional": false,
       "metrics": {
         "raw_links": 100,
-        "outside_window": 72,
-        "topic_rejected": 28
+        "in_window": 2,
+        "body_available": 2,
+        "topic_rejected": 28,
+        "outside_window": 70
       },
-      "selected": 0
+      "selected": 1
     },
     {
       "id": "schmidt_ocean",
       "name": "Schmidt Ocean Institute（官方 RSS）",
       "status": "正常",
-      "candidates": 0,
-      "recent": 0,
+      "candidates": 1,
+      "recent": 1,
       "detail": "",
       "optional": true,
       "metrics": {
         "raw_links": 10,
+        "in_window": 1,
+        "body_available": 1,
         "topic_rejected": 2,
-        "outside_window": 8
+        "outside_window": 7
       },
       "selected": 0
     },
@@ -280,17 +284,17 @@
       "id": "emodnet_news",
       "name": "EMODnet 欧洲海洋观测数据网（官方 RSS）",
       "status": "正常",
-      "candidates": 1,
-      "recent": 1,
+      "candidates": 6,
+      "recent": 6,
       "detail": "",
       "optional": false,
       "metrics": {
         "raw_links": 10,
-        "outside_window": 9,
-        "in_window": 1,
-        "body_available": 1
+        "outside_window": 4,
+        "in_window": 6,
+        "body_available": 6
       },
-      "selected": 0
+      "selected": 3
     },
     {
       "id": "csgpc_news",
@@ -332,21 +336,21 @@
       "id": "hrbeu_news",
       "name": "哈尔滨工程大学·要闻（直接采集）",
       "status": "正常",
-      "candidates": 1,
-      "recent": 1,
+      "candidates": 2,
+      "recent": 2,
       "detail": "",
       "optional": false,
       "metrics": {
         "list_pages": 2,
-        "raw_links": 79,
-        "topic_rejected": 77,
-        "detail_read": 2,
-        "in_window": 1,
-        "body_available": 1,
-        "outside_window": 1,
+        "raw_links": 81,
+        "topic_rejected": 74,
+        "detail_read": 5,
+        "in_window": 2,
+        "body_available": 2,
+        "outside_window": 3,
         "detail_budget_skipped": 0
       },
-      "selected": 0
+      "selected": 1
     },
     {
       "id": "whu_sgg",
@@ -386,17 +390,16 @@
       "id": "tongji_sgg",
       "name": "同济大学测绘与地理信息学院（直接采集）",
       "status": "正常",
-      "candidates": 1,
-      "recent": 1,
+      "candidates": 0,
+      "recent": 0,
       "detail": "",
       "optional": false,
       "metrics": {
         "list_pages": 1,
         "raw_links": 6,
-        "detail_read": 6,
-        "in_window": 1,
-        "body_available": 1,
-        "outside_window": 5,
+        "topic_rejected": 2,
+        "detail_read": 4,
+        "outside_window": 4,
         "detail_budget_skipped": 0
       },
       "selected": 0
@@ -412,9 +415,7 @@
       "metrics": {
         "list_pages": 1,
         "raw_links": 68,
-        "topic_rejected": 67,
-        "detail_read": 1,
-        "outside_window": 1,
+        "topic_rejected": 68,
         "detail_budget_skipped": 0
       },
       "selected": 0
@@ -428,8 +429,8 @@
       "detail": "",
       "optional": true,
       "metrics": {
-        "raw_links": 1,
-        "topic_rejected": 1
+        "raw_links": 2,
+        "topic_rejected": 2
       },
       "selected": 0
     },
@@ -437,49 +438,54 @@
       "id": "google_news_en_marine",
       "name": "谷歌新闻·英文海洋测绘检索（聚合，广度补充）",
       "status": "正常",
-      "candidates": 8,
-      "recent": 8,
-      "detail": "；6 条聚合原文未解析，仅作待核实线索",
+      "candidates": 2,
+      "recent": 2,
+      "detail": "；1 条聚合原文未解析，仅作待核实线索",
       "optional": true,
       "metrics": {
-        "raw_links": 19,
-        "in_window": 8,
-        "original_unresolved": 6,
-        "body_available": 2,
-        "topic_rejected": 11
+        "raw_links": 10,
+        "topic_rejected": 8,
+        "in_window": 2,
+        "body_available": 1,
+        "original_unresolved": 1
       },
-      "selected": 2
+      "selected": 0
     },
     {
       "id": "sdust_geomatics",
       "name": "山东科技大学测绘与空间信息学院（本校）",
       "status": "正常",
-      "candidates": 0,
-      "recent": 0,
+      "candidates": 1,
+      "recent": 1,
       "detail": "",
       "optional": false,
       "metrics": {
         "list_pages": 1,
-        "raw_links": 87,
-        "topic_rejected": 73,
-        "detail_read": 12,
-        "outside_window": 12,
+        "raw_links": 88,
+        "topic_rejected": 76,
+        "detail_read": 9,
+        "in_window": 1,
+        "body_available": 1,
+        "outside_window": 8,
         "detail_budget_skipped": 0
       },
-      "selected": 0
+      "selected": 1
     },
     {
       "id": "sdust_survey_news",
       "name": "山科大新闻网·测绘学院（本校）",
       "status": "正常",
-      "candidates": 0,
-      "recent": 0,
+      "candidates": 1,
+      "recent": 1,
       "detail": "",
       "optional": false,
       "metrics": {
         "list_pages": 2,
         "raw_links": 24,
-        "topic_rejected": 24,
+        "topic_rejected": 23,
+        "detail_read": 1,
+        "in_window": 1,
+        "body_available": 1,
         "detail_budget_skipped": 0
       },
       "selected": 0
@@ -494,10 +500,8 @@
       "optional": false,
       "metrics": {
         "list_pages": 2,
-        "raw_links": 24,
-        "topic_rejected": 23,
-        "detail_read": 1,
-        "outside_window": 1,
+        "raw_links": 26,
+        "topic_rejected": 26,
         "detail_budget_skipped": 0
       },
       "selected": 0
@@ -533,16 +537,16 @@
       "selected": 0
     }
   ],
-  "config_hash": "07dd68f60324b12e0b4c1c2906ef8f2ceed4a3543d70030283ec3a25b8f37d91",
-  "content_version": "0b4a9dd8c15e07b13943d231fabf0724af4882049dabf7780baaf42e7a9aaf56",
+  "config_hash": "a1ae1bb58687a4e32d70ebc5680ceb4092160743031cec74f54cb0798d8d6019",
+  "content_version": "ca81a954dae08dbe723887c058d31e2f17e395ec9e264701f873dd0e7ba8ef98",
   "rule_version": "marine-student-v2",
-  "attempts": 3,
+  "attempts": 1,
   "quality": {
-    "marine": 3,
-    "research_or_data": 0,
+    "marine": 11,
+    "research_or_data": 3,
     "policy": 0,
     "title_only_in_main": 0,
-    "zero_candidate_sources": 22
+    "zero_candidate_sources": 18
   },
   "manual_review": "规则筛选和节选；没有全网召回率保证，科研价值需结合导师意见。"
 }

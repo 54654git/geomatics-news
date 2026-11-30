@@ -152,6 +152,15 @@ sources:
   - nmdis.org.cn
   required_terms: *id001
   date_xpath: //em[contains(text(),'发布时间')]
+  # 签约、来访、座谈属机构动态，不属于技术或数据进展。
+  blocked_terms:
+  - 战略合作协议
+  - 合作协议
+  - 签署
+  - 签约
+  - 来访
+  - 座谈
+  - 调研交流
   tags:
   - 官方
   - 海洋数据与规划
@@ -397,6 +406,24 @@ sources:
   - s-100
   - s-102
   - ocean
+  # 行业媒体的会议预告、招聘、人事、评奖、杂志改版属于“标题线索”，不是技术进展。
+  # 只在采集时生效；调词表后必须同步清理库内存量，否则旧条目仍会进报告。
+  blocked_terms: &trade_media_noise
+  - set to host
+  - registration open
+  - call for papers
+  - abstract submission
+  - webinar
+  - podcast
+  - appoints
+  - appointed
+  - obituary
+  - award
+  - awards
+  - digital magazine
+  - magazine format
+  - job vacancy
+  - 招聘
   tags:
   - 行业媒体
   - 海洋测绘
@@ -423,6 +450,7 @@ sources:
   - bathymetr
   - hydrograph
   - geodesy
+  blocked_terms: *trade_media_noise
   tags:
   - 行业媒体
   - 测绘
@@ -717,6 +745,24 @@ sources:
   - sonar
   - echosounder
   - water depth
+  # 聚合检索最容易带出“参观/学员/招聘/展会”这类活动稿，命中即否决。
+  blocked_terms:
+  - cadet
+  - trainees
+  - trainee
+  - apprentices
+  - schoolchildren
+  - students visit
+  - open day
+  - career fair
+  - job vacancy
+  - appoints
+  - appointed
+  - obituary
+  - webinar
+  - exhibition
+  - ceremony
+  - award
   tags:
   - 聚合检索
   - 海洋测绘
