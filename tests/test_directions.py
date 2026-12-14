@@ -19,6 +19,11 @@ class DirectionTests(unittest.TestCase):
         for title in ['Sentinel-2 forest mapping', '多源数据融合用于道路交通', '海洋治理 improvement', 'S-1000 chart']:
             self.assertFalse(d.topics(title, ''))
 
+    def test_syndicated_nor_product_order_is_one_event(self):
+        hydro = {'title':'NOR becomes first rental company to add SeaBat T51-S to its fleet', 'url':'https://hydro.example/one', 'published_at':'2026-12-11T11:00:00+00:00', 'content':'NOR has ordered five systems.'}
+        google = {'title':'NOR Orders Five SeaBat T51-S Multibeam Echosounders for Subsea Survey Fleet', 'url':'https://news.google.com/two', 'published_at':'2026-12-10T14:00:00+00:00', 'content':'NOR has ordered five systems.'}
+        self.assertTrue(__import__('src.editorial', fromlist=['same_event']).same_event(hydro,google))
+
     def test_campus_notice_is_separate_from_completed_contest(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(g, 'ACTIVE_PERIOD', report_period(week_of='2026-12-14')):
             root = Path(tmp)

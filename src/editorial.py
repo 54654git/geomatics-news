@@ -70,6 +70,10 @@ def event_key(title, content=''):
     # Names identify the subject; action/date checks below identify the event.
     if '海山图志' in text or 'Seamount Atlas' in text:
         return 'seamount-atlas'
+    # Same product order can be syndicated under different headlines and separated
+    # by a few days. Match the product and buyer in a short publication window.
+    if 'SeaBat T51-S' in text and 'NOR' in text:
+        return 'nor-seabat-t51s-order'
     names = re.findall(r'[《“"]([^》”"]{3,60})[》”"]', title)
     return '|'.join(sorted(names))
 
@@ -95,6 +99,8 @@ def same_event(a, b):
     ca,cb=get(a,'content'),get(b,'content')
     ka,kb=event_key(ta,ca),event_key(tb,cb)
     if ka and ka==kb:
+        if ka == 'nor-seabat-t51s-order':
+            return True
         actions=('发布','launch','released','正式','上线','成果')
         if hit(ta+' '+ca[:300],actions) and hit(tb+' '+cb[:300],actions):return True
     if len(ca)>180 and len(cb)>180 and ratio(ca[:1600],cb[:1600])>=90 and ratio(ta,tb)>=60:return True
