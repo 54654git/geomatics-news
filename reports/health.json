@@ -6,12 +6,12 @@
     "start": "2026-12-07T00:00:00+08:00",
     "end": "2026-12-14T00:00:00+08:00"
   },
-  "checked_at": "2026-12-14T02:40:00.310857+00:00",
-  "generated_at": "2026-12-14T10:40:01+08:00",
+  "checked_at": "2026-12-14T02:45:57.662116+00:00",
+  "generated_at": "2026-12-14T10:45:58+08:00",
   "complete": true,
   "core_complete": true,
   "supplement_degraded": false,
-  "selected": 7,
+  "selected": 6,
   "sources": [
     {
       "id": "cnr_tech",
@@ -434,13 +434,13 @@
       "detail": "；6 条聚合原文未解析，仅作待核实线索",
       "optional": true,
       "metrics": {
-        "raw_links": 22,
+        "raw_links": 21,
         "in_window": 9,
         "body_available": 3,
         "original_unresolved": 6,
-        "topic_rejected": 13
+        "topic_rejected": 12
       },
-      "selected": 2
+      "selected": 1
     },
     {
       "id": "sdust_geomatics",
@@ -543,18 +543,18 @@
     }
   ],
   "config_hash": "af41835981c9931b8246d2ca1afa10fa784de5f7563e83e8dd5c6a7442d7cde5",
-  "content_version": "7e7108207d369f797fdcfde5238bc8c1dcff3d75661bed9b335dbab2e246a4db",
+  "content_version": "d3a7d4f5bb8809bae9cd1e1b2c940eda26b4049374957962452fdcf1555df8b1",
   "rule_version": "marine-student-v3",
   "attempts": 1,
   "directions": {
     "天空地海网与海洋综合监测": 0,
     "S-100 数字海道测量标准": 1,
-    "无人海洋测量与自主航行": 4,
+    "无人海洋测量与自主航行": 3,
     "浅水水深反演与近岸遥感": 0,
     "本科生科研机会与项目入口": 0
   },
   "quality": {
-    "marine": 6,
+    "marine": 5,
     "research_or_data": 0,
     "policy": 0,
     "title_only_in_main": 0,
