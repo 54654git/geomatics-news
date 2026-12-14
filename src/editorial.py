@@ -3,8 +3,8 @@ import re
 from urllib.parse import urlsplit
 from rapidfuzz.fuzz import ratio
 
-VERSION = 'marine-student-v2'
-LOW_PRIORITY = ('商业市场资讯', '商业融资与合作', '人物与科普活动', '会议与校园活动', '行业问卷与人事消息', '科研资助与机会（非成果）')
+VERSION = 'marine-student-v3'
+LOW_PRIORITY = ('本科生机会线索', '商业市场资讯', '商业融资与合作', '人物与科普活动', '会议与校园活动', '行业问卷与人事消息', '科研资助与机会（非成果）')
 OCEAN = ('海洋', '海底', '水下', '海岸', '近岸', '海道', '海图', '海山', '深海',
          'ocean', 'marine', 'seabed', 'seafloor', 'underwater', 'hydrograph', 'bathymetr',
          'water depth', 'nautical', 'coastal', 'offshore')

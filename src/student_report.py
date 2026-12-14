@@ -52,7 +52,30 @@ def render(g, db, report_dir, since_days, limit, translate, config=None):
     if core:lines += ['> **核心来源采集覆盖不完整：** '+'、'.join(s['name'] for s in core)+'。本期先发布已有结果，缺失来源不算“没有新闻”。','']
     if optional:lines += ['> **补充来源降级：** '+'、'.join(s['name'] for s in optional)+'。不阻断核心报告，但覆盖有所减少。','']
     if zero:lines += [f'> {len(zero)} 个来源本轮未筛到近期候选，不能据此断言该网站本周没有相关新闻。','']
-    lines += ['## 本周怎么读','',
+    lower=(datetime.fromisoformat(g.ACTIVE_PERIOD['start']).astimezone(timezone.utc).isoformat() if g.ACTIVE_PERIOD else (datetime.now(timezone.utc)-g.timedelta(days=since_days)).isoformat())
+    upper=(datetime.fromisoformat(g.ACTIVE_PERIOD['end']).astimezone(timezone.utc).isoformat() if g.ACTIVE_PERIOD else datetime.now(timezone.utc).isoformat())
+    d = g.directions
+    labels = {r['id']: d.topics(r['title'], r['summary']+' '+r['content']) for r in rows}
+    notices = conn.execute("""SELECT * FROM articles WHERE eligibility_reason='本科生机会线索'
+        AND published_at>=? AND published_at<? ORDER BY published_at DESC""", (lower,upper)).fetchall()
+    opportunities = []
+    for notice in notices:
+        if not any(ed.same_event(notice, old) for old in opportunities):
+            opportunities.append(notice)
+    counts = {key: sum(key in topics for topics in labels.values()) for key in d.GUIDE}
+    counts[d.STUDENT] = len(opportunities)
+    lines += ['## 五个重点方向', '', '| 方向 | 本期条数 | 阅读提示 |','| --- | ---: | --- |']
+    for key, guide in d.GUIDE.items():
+        lines.append(f'| {key} | {counts[key]} | {guide} |')
+    lines += ['', '同一篇可涉及多个方向。0 表示本期未筛到合格条目。科研机会单独统计。','',
+              '## 本科生科研机会与项目入口','']
+    if not opportunities:
+        lines += ['本期在山科大已接入栏目中未发现符合条件的本科生招募或申报通知。','']
+    for notice in opportunities:
+        link = notice['canonical_url'] or notice['url']
+        day = datetime.fromisoformat(notice['published_at']).astimezone(g.REPORT_TIMEZONE).date()
+        lines += [f'- [{notice["title"]}]({link})（{day} 发布）。大一资格和截止时间请核对原通知，未确认仍可报名。']
+    lines += ['','## 本周怎么读' ,'',
               '1. 先看海洋测绘与数据线索，选 1 条读原文；留意它是研究、数据发布，还是设备应用。',
               '2. 再看文末的学习任务卡，每周最多做一个小任务，先保证数学、英语、Python 和测量基础课程。',
               '3. 找到论文/数据入口后再与老师讨论研究题目；新闻关键词分数不等于科研水平或保研加分。','']
@@ -116,6 +139,8 @@ def render(g, db, report_dir, since_days, limit, translate, config=None):
                     missing={'DOI':'未找到论文 DOI，未确认对应论文。','数据或代码链接':'未找到公开入口，未确认数据或代码开放。','精度指标原句':'未找到误差指标，不据此判断精度。'}
                     lines.append(f'- {label}：'+('；'.join(values) if values else missing.get(label,'已采集文本中未找到。')))
                 lines.append('')
+            if labels[r['id']]:
+                lines.extend(['**重点方向：** '+'、'.join(labels[r['id']]), ''])
             task=ed.student_task(r['title'],r['content'],r['content_type'])
             if task:
                 lines.extend([f'**与你的关系：** 可归入“{task[0]}”方向。{task[1]}',''])
@@ -133,8 +158,6 @@ def render(g, db, report_dir, since_days, limit, translate, config=None):
         lines += [f'### 任务 {i}：{task[0]}',f'- 对应新闻：{name}',f'- 先修基础：{task[1]}',f'- 操作：{task[2]}',f'- 验收：{task[3]}','']
     if not cards:lines += ['本期暂未形成足够可信的专项任务；继续完成已有 QGIS 地形可视化与 Python 栅格基础，不为新闻数量临时换题。','']
     lines += ['## 筛选透明度','']
-    lower=(datetime.fromisoformat(g.ACTIVE_PERIOD['start']).astimezone(timezone.utc).isoformat() if g.ACTIVE_PERIOD else (datetime.now(timezone.utc)-g.timedelta(days=since_days)).isoformat())
-    upper=(datetime.fromisoformat(g.ACTIVE_PERIOD['end']).astimezone(timezone.utc).isoformat() if g.ACTIVE_PERIOD else datetime.now(timezone.utc).isoformat())
     rejects=conn.execute("SELECT eligibility_reason,COUNT(*) n FROM articles WHERE published_at>=? AND published_at<? AND eligibility_reason!='' GROUP BY eligibility_reason",(lower,upper)).fetchall()
     lines += [f'- 当前周期数据库中保留的未入选资格原因：'+('；'.join(f'{r[0]} {r[1]} 条' for r in rejects) or '无')+'。',
               '- 原始记录保留；更新配置会重新判定资格，不通过手工删除新闻掩盖筛选问题。',
@@ -162,6 +185,7 @@ def render(g, db, report_dir, since_days, limit, translate, config=None):
         s['selected']=sum(r['source_id']==s['id'] for r in rows)
         detail=s.get('detail','').replace('|','/')
         detail += f"；主题过滤 {m.get('topic_rejected',0)}，窗外 {m.get('outside_window',0)}，日期缺失 {m.get('date_missing',0)}"
+        if m.get('archive_skipped'):detail+=f"；跳过往月归档 {m['archive_skipped']}"
         if m.get('detail_budget_skipped'):detail+=f"；详情预算未访问 {m['detail_budget_skipped']}"
         lines.append(f"| {s['name']} | {s['status']}{'（补充）' if s.get('optional') else ''} | {m.get('raw_links','未记录')} | {m.get('in_window',s['recent'])} | {m.get('body_available','未记录')} | {s['selected']} | {detail} |")
     lines += ['','“正常”表示本轮列表/订阅读取成功；不保证所有正文可用或全站覆盖。详情访问、主题排除等完整计数保存在 health.json。','']
@@ -180,7 +204,7 @@ def render(g, db, report_dir, since_days, limit, translate, config=None):
             'supplement_degraded':bool(optional),'selected':len(rows),'sources':statuses,
             'config_hash':last['config_hash'] if last else '', 'content_version':version,
             'rule_version':ed.VERSION,'attempts':attempt,
-            'quality':{'marine':sum(r['marine_relevance']>0 for r in rows),'research_or_data':len(research),
+            'directions': counts, 'quality':{'marine':sum(r['marine_relevance']>0 for r in rows),'research_or_data':len(research),
                        'policy':len(policy),'title_only_in_main':sum(ed.body_level(r['title'],r['summary'],r['content'])=='仅有标题，待核实' for r in rows),'zero_candidate_sources':len(zero)},
             'manual_review':'规则筛选和节选；没有全网召回率保证，科研价值需结合导师意见。'}
     (report_dir/'health.json').write_text(json.dumps(health,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

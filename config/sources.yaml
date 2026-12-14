@@ -8,6 +8,12 @@ sources:
   - cnr.cn
   required_terms: &id001
   - 海洋测绘
+  - 海洋综合监测
+  - 天空地海网
+  - 海岛监测
+  - 水深反演
+  - 电子海图
+  - 自主航行
   - 海道测量
   - 水深
   - 测深
@@ -700,12 +706,15 @@ sources:
 - id: google_news_cn_marine
   name: 谷歌新闻·中文海洋测绘检索（聚合，广度补充）
   type: google_news
-  query: '"海洋测绘" OR "海道测量" OR "水深测量" OR "海底地形" OR "水下测绘" OR ("多波束" 测深)'
+  query: '"海洋综合监测" OR "水深反演" OR "无人测量船" OR "海洋测绘" OR "海道测量" OR "水深测量" OR "海底地形" OR "水下测绘" OR ("多波束" 测深)'
   hl: zh-CN
   gl: CN
   ceid: CN:zh-Hans
   language: Chinese
   required_terms:
+  - 海洋综合监测
+  - 水深反演
+  - 无人测量船
   - 海道测量
   - 水深测量
   - 多波束测深
@@ -781,6 +790,20 @@ sources:
   title_xpath: .//p[@class='bt']
   date_xpath: //div[@class='show01']/p/i[contains(text(),'发布')]
   required_terms:
+  - 大创
+  - 创新训练
+  - 创新创业训练
+  - 本科生科研
+  - 科研训练
+  - 竞赛通知
+  - 测绘大赛
+  - 科研助理
+  - 招募
+  - 暑期学校
+  - 挑战杯
+  - 竞赛报名
+  - 实验室招新
+  - 报名通知
   - 海洋
   - 遥感
   - 水深
@@ -818,7 +841,6 @@ sources:
   - 访企拓岗
   - 职业规划大赛
   - 秋日市集
-  - 挑战杯
   - 喜报
   - 团体赛
   - 表彰
@@ -854,6 +876,20 @@ sources:
   - news.sdust.edu.cn
   date_xpath: //div[@class='nr-xinxi']/i[contains(text(),'发布时间')]
   required_terms:
+  - 大创
+  - 创新训练
+  - 创新创业训练
+  - 本科生科研
+  - 科研训练
+  - 竞赛通知
+  - 测绘大赛
+  - 科研助理
+  - 招募
+  - 暑期学校
+  - 挑战杯
+  - 竞赛报名
+  - 实验室招新
+  - 报名通知
   - 海洋
   - 遥感
   - 水深
@@ -886,6 +922,20 @@ sources:
   - news.sdust.edu.cn
   date_xpath: //div[@class='nr-xinxi']/i[contains(text(),'发布时间')]
   required_terms:
+  - 大创
+  - 创新训练
+  - 创新创业训练
+  - 本科生科研
+  - 科研训练
+  - 竞赛通知
+  - 测绘大赛
+  - 科研助理
+  - 招募
+  - 暑期学校
+  - 挑战杯
+  - 竞赛报名
+  - 实验室招新
+  - 报名通知
   - 测绘
   - 遥感
   - 水下
@@ -941,3 +991,13 @@ sources:
   max_items: 16
   scan_items: 120
   enabled: true
+
+- id: google_news_marine_focus
+  name: 谷歌新闻·海洋观测、海图与遥感测深专题
+  type: google_news
+  query: '"satellite-derived bathymetry" OR "integrated ocean observing" OR "S-100 ECDIS" OR "autonomous hydrographic survey" OR "coastal remote sensing"'
+  required_terms: [bathymetr, ocean observing, S-100, ECDIS, hydrographic, coastal remote sensing]
+  tags: [海洋测绘, 专题检索]
+  optional: true
+  enabled: true
+  max_items: 12

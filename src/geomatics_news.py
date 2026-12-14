@@ -33,10 +33,10 @@ import yaml
 from rapidfuzz.fuzz import ratio
 
 try:
-    from . import editorial as ed
+    from . import editorial as ed, directions
     from .periods import report_period, contains, content_version
 except ImportError:
-    import editorial as ed
+    import editorial as ed, directions
     from periods import report_period, contains, content_version
 
 try:
@@ -430,6 +430,12 @@ def collect_html(source: dict[str, Any], session: requests.Session, fetch_conten
             screening = title + (' ' + clean_text(link.getparent().text_content())[:1200] if source.get('screen_list_summary') else '')
             if len(title) < 6 or not required_match(source, screening):
                 metric(source,'topic_rejected');continue
+            # Skip old ministry archive months only. Acceptance still requires a page date.
+            if ACTIVE_PERIOD and source['id'] in ('mnr_surveying','mnr_ocean'):
+                archive = re.search(r'/(20[0-9]{4})/t\1[0-9]{2}_', urlsplit(url).path)
+                if archive and archive[1] < ACTIVE_PERIOD['start'][:7].replace('-', ''):
+                    metric(source, 'archive_skipped')
+                    continue
             candidates.setdefault(url, title)
         next_links = tree.xpath(source.get('next_page_xpath', "//a[contains(normalize-space(.),'下一页') or normalize-space(.)='下页' or normalize-space(.)='Next']/@href"))
         if not next_links:break
@@ -829,6 +835,12 @@ def matched_groups(text: str, groups: dict[str, tuple[str, ...]]) -> tuple[int, 
 def classify_content(article: Article) -> str:
     """Conservative discovery labels, never a verification of the underlying claim."""
     lead = f"{article.title} {article.summary}"
+    if article.source_id.startswith('sdust_'):
+        kind = directions.campus_kind(article.title, article.content)
+        if kind == '机会':
+            return '本科生机会线索'
+        if kind == '回顾':
+            return '会议与校园活动'
     label = ed.genre(article.title, lead + ' ' + article.content[:1000])
     if label in ed.LOW_PRIORITY or label in ('科研成果线索','数据与代码线索'):
         return label
@@ -895,6 +907,11 @@ def score_article(article: Article, now: datetime | None = None) -> Article:
     # Source tags describe the feed, but must not make every unrelated article
     # look marine-relevant. The score is based on article text only.
     article.marine_relevance = min(1.0, max(1,marine_hits) / 4) if ed.marine_context(article.title,article.summary+' '+article.content) else 0
+    tracked = directions.topics(article.title, article.summary + ' ' + article.content)
+    if tracked and article.content_type not in ed.LOW_PRIORITY:
+        article.marine_relevance = max(0.25, article.marine_relevance)
+        future_labels.extend(tracked)
+        future_hits += 1
     article.policy_relevance = min(1.0, policy_hits / 2)
     article.future_relevance = min(1.0, future_hits / 3)
     article.research_relevance = min(1.0, research_hits / 2)
