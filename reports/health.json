@@ -6,12 +6,12 @@
     "start": "2026-12-07T00:00:00+08:00",
     "end": "2026-12-14T00:00:00+08:00"
   },
-  "checked_at": "2026-12-14T02:14:39.326214+00:00",
-  "generated_at": "2026-12-14T10:14:40+08:00",
+  "checked_at": "2026-12-14T02:40:00.310857+00:00",
+  "generated_at": "2026-12-14T10:40:01+08:00",
   "complete": true,
   "core_complete": true,
-  "supplement_degraded": true,
-  "selected": 8,
+  "supplement_degraded": false,
+  "selected": 7,
   "sources": [
     {
       "id": "cnr_tech",
@@ -48,17 +48,18 @@
     {
       "id": "mnr_surveying",
       "name": "自然资源部·测绘（直接采集）",
-      "status": "部分失败",
+      "status": "正常",
       "candidates": 0,
       "recent": 0,
-      "detail": "https://www.mnr.gov.cn/dt/ch/202612/t20261202_2943936.html: HTTPSConnectionPool(host='www.mnr.gov.cn', port=443): Max retries exceeded with url: /dt/ch/202612/t20261202_2943936.html (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.mnr.gov.c",
+      "detail": "",
       "optional": true,
       "metrics": {
         "list_pages": 1,
         "raw_links": 29,
         "topic_rejected": 17,
-        "detail_read": 10,
-        "outside_window": 10,
+        "archive_skipped": 11,
+        "detail_read": 1,
+        "outside_window": 1,
         "detail_budget_skipped": 0
       },
       "selected": 0
@@ -75,8 +76,7 @@
         "list_pages": 1,
         "raw_links": 29,
         "topic_rejected": 25,
-        "detail_read": 4,
-        "outside_window": 4,
+        "archive_skipped": 4,
         "detail_budget_skipped": 0
       },
       "selected": 0
@@ -434,11 +434,11 @@
       "detail": "；6 条聚合原文未解析，仅作待核实线索",
       "optional": true,
       "metrics": {
-        "raw_links": 21,
+        "raw_links": 22,
         "in_window": 9,
         "body_available": 3,
         "original_unresolved": 6,
-        "topic_rejected": 12
+        "topic_rejected": 13
       },
       "selected": 2
     },
@@ -460,7 +460,7 @@
         "outside_window": 8,
         "detail_budget_skipped": 0
       },
-      "selected": 1
+      "selected": 0
     },
     {
       "id": "sdust_survey_news",
@@ -529,18 +529,36 @@
         "topic_rejected": 1
       },
       "selected": 1
+    },
+    {
+      "id": "google_news_marine_focus",
+      "name": "谷歌新闻·海洋观测、海图与遥感测深专题",
+      "status": "正常",
+      "candidates": 0,
+      "recent": 0,
+      "detail": "",
+      "optional": true,
+      "metrics": {},
+      "selected": 0
     }
   ],
-  "config_hash": "0edf0b7e1283eee209503f5f3152220344d7ed0358d56f328ce13ea48c1de824",
-  "content_version": "ca81a954dae08dbe723887c058d31e2f17e395ec9e264701f873dd0e7ba8ef98",
-  "rule_version": "marine-student-v2",
+  "config_hash": "af41835981c9931b8246d2ca1afa10fa784de5f7563e83e8dd5c6a7442d7cde5",
+  "content_version": "7e7108207d369f797fdcfde5238bc8c1dcff3d75661bed9b335dbab2e246a4db",
+  "rule_version": "marine-student-v3",
   "attempts": 1,
+  "directions": {
+    "天空地海网与海洋综合监测": 0,
+    "S-100 数字海道测量标准": 1,
+    "无人海洋测量与自主航行": 4,
+    "浅水水深反演与近岸遥感": 0,
+    "本科生科研机会与项目入口": 0
+  },
   "quality": {
-    "marine": 7,
+    "marine": 6,
     "research_or_data": 0,
     "policy": 0,
     "title_only_in_main": 0,
-    "zero_candidate_sources": 23
+    "zero_candidate_sources": 24
   },
   "manual_review": "规则筛选和节选；没有全网召回率保证，科研价值需结合导师意见。"
 }
